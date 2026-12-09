@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ValoPlay · Herramientas para crear contenido de Valorant</title>
+  <meta name="description" content="Ruleta de agentes, kill feed exportable a video, trivias, aim trainer y adivina el agente rival. Todo en un solo lugar, sin instalar nada.">
+  <style>
+    :root {
+      --bg:#0f1923; --panel:#1a2733; --panel2:#223444; --line:#2f4256;
+      --red:#ff4655; --red-d:#c93644; --cream:#ece8e1; --muted:#8d9aa8;
+      --cut: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin:0; background:var(--bg); color:var(--cream); font:16px/1.6 "Segoe UI", system-ui, sans-serif; }
+    a { color: inherit; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+
+    header { position: sticky; top:0; z-index:5; background: rgba(15,25,35,.92); backdrop-filter: blur(6px); border-bottom:1px solid var(--line); }
+    header .wrap { display:flex; align-items:center; gap:1rem; height:58px; }
+    .brand { font-weight:800; letter-spacing:.12em; text-decoration:none; }
+    .brand b { color: var(--red); }
+    .brand .mark { display:inline-grid; place-items:center; width:26px; height:26px; margin-right:.4rem; background:var(--red); color:#fff; clip-path: var(--cut); }
+    header nav { margin-left:auto; display:flex; gap:1.2rem; font-size:.92rem; }
+    header nav a { text-decoration:none; color:var(--muted); }
+    header nav a:hover { color: var(--cream); }
+
+    .btn { display:inline-block; padding:.8rem 1.6rem; background:var(--red); color:#fff; text-decoration:none; font-weight:700; letter-spacing:.06em; text-transform:uppercase; clip-path: var(--cut); border:0; }
+    .btn:hover { background: var(--red-d); }
+    .btn.ghost { background: transparent; color: var(--cream); box-shadow: inset 0 0 0 2px var(--line); }
+    .btn.ghost:hover { box-shadow: inset 0 0 0 2px var(--red); }
+    .btn.sm { padding:.45rem 1rem; font-size:.8rem; }
+
+    .hero { padding: 4.5rem 0 3.5rem; }
+    .hero .wrap { display:grid; grid-template-columns: 1.15fr .85fr; gap:2.5rem; align-items:center; }
+    .eyebrow { color: var(--red); font-weight:700; letter-spacing:.18em; font-size:.8rem; text-transform:uppercase; }
+    h1 { font-size: clamp(2rem, 5vw, 3.4rem); line-height:1.08; margin:.5rem 0 1rem; }
+    h1 span { color: var(--red); }
+    .lead { color: #c9d1d9; font-size:1.1rem; max-width: 34em; }
+    .cta { display:flex; gap:.8rem; flex-wrap:wrap; margin-top:1.6rem; }
+    .agents { display:grid; grid-template-columns: repeat(3,1fr); gap:.8rem; }
+    .agents img { width:100%; aspect-ratio:1; object-fit:cover; background:var(--panel); border:1px solid var(--line); clip-path: var(--cut); }
+    .agents img:nth-child(2) { transform: translateY(18px); }
+    .facts { display:flex; gap:2rem; flex-wrap:wrap; margin-top:2rem; color:var(--muted); font-size:.9rem; }
+    .facts b { display:block; font-size:1.5rem; color:var(--cream); }
+
+    section { padding: 3.5rem 0; }
+    section.alt { background: #121f2b; border-block: 1px solid var(--line); }
+    h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); margin:0 0 .4rem; }
+    .sub { color: var(--muted); margin:0 0 2rem; max-width: 40em; }
+
+    .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap:1rem; }
+    .card { background: var(--panel); border:1px solid var(--line); padding:1.3rem; clip-path: var(--cut); display:flex; flex-direction:column; gap:.4rem; }
+    .card h3 { margin:0; font-size:1.1rem; }
+    .card p { margin:0; color:#c0c9d2; font-size:.95rem; flex:1; }
+    .card .for { color: var(--red); font-size:.78rem; letter-spacing:.1em; text-transform:uppercase; font-weight:700; }
+    .card a.go { margin-top:.6rem; color: var(--red); text-decoration:none; font-weight:700; font-size:.9rem; }
+    .card a.go:hover { text-decoration: underline; }
+
+    .steps { display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:1.2rem; counter-reset: s; }
+    .step { position:relative; padding-left:3.2rem; }
+    .step::before { counter-increment: s; content: counter(s); position:absolute; left:0; top:0; width:2.3rem; height:2.3rem; display:grid; place-items:center; background:var(--red); font-weight:800; clip-path: var(--cut); }
+    .step h3 { margin:.1rem 0 .2rem; }
+    .step p { margin:0; color:#c0c9d2; }
+
+    .shots { display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap:1rem; }
+    .shot { background:var(--panel); border:1px solid var(--line); clip-path: var(--cut); }
+    .shot .img { aspect-ratio:16/9; background: repeating-linear-gradient(45deg, #182532, #182532 12px, #1d2c3b 12px, #1d2c3b 24px); display:grid; place-items:center; color:var(--muted); font-size:.85rem; text-align:center; padding:1rem; }
+    .shot img { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; }
+    .shot p { margin:0; padding:.7rem 1rem; font-size:.9rem; color:#c0c9d2; }
+
+    .video { aspect-ratio:16/9; background:#000; border:1px solid var(--line); }
+    .video iframe, .video video { width:100%; height:100%; border:0; display:block; }
+
+    .final { text-align:center; }
+    .final p { color: var(--muted); max-width: 36em; margin: 0 auto 1.6rem; }
+
+    footer { padding:2rem 0 3rem; border-top:1px solid var(--line); color:var(--muted); font-size:.85rem; }
+    footer a { color: var(--cream); }
+
+    @media (max-width: 820px) {
+      .hero .wrap { grid-template-columns: 1fr; }
+      .agents { max-width: 360px; }
+      header nav a:not(.btn) { display:none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="#top"><span class="mark">V</span>ALO<b>PLAY</b></a>
+      <nav>
+        <a href="#funciones">Funciones</a>
+        <a href="#como">Cómo funciona</a>
+        <a href="#capturas">Capturas</a>
+        <a href="#video" id="navVideo">Video</a>
+        <a class="btn sm" data-go="" href="#">Jugar ahora</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <div class="eyebrow">Para creadores de Valorant</div>
+          <h1>Tu herramienta de <span>creación de contenido</span></h1>
+          <p class="lead">Ruleta de agentes para dinamizar tus rankeds, kill feed para editar tus videos, trivias, aim trainer y duelos. Todo en un solo lugar, en español, sin instalar nada y sin registrarte.</p>
+          <div class="cta">
+            <a class="btn" data-go="" href="#">Jugar ahora</a>
+            <a class="btn ghost" href="#funciones">Ver funciones</a>
+          </div>
+          <div class="facts">
+            <div><b>5</b>herramientas</div>
+            <div><b>Gratis</b>sin cuenta</div>
+            <div><b>.mov</b>exportá tu kill feed</div>
+          </div>
+        </div>
+        <div class="agents" aria-hidden="true">
+          <img src="https://media.valorant-api.com/agents/e370fa57-4757-3604-3648-499e1f642d3f/displayicon.png" alt="">
+          <img src="https://media.valorant-api.com/agents/dade69b4-4f5a-8528-247b-219e5a1facd6/displayicon.png" alt="">
+          <img src="https://media.valorant-api.com/agents/5f8d3a7f-467b-97f3-062c-13acf203c006/displayicon.png" alt="">
+        </div>
+      </div>
+    </section>
+
+    <section id="funciones" class="alt">
+      <div class="wrap">
+        <h2>Cinco herramientas, un solo lugar</h2>
+        <p class="sub">Cada una está pensada para que armes contenido didáctico y simple sin saltar entre páginas.</p>
+        <div class="grid">
+          <article class="card">
+            <span class="for">Para tus rankeds</span>
+            <h3>Ruleta de agentes</h3>
+            <p>Cada jugador elige su rol y la ruleta decide el agente. Sumá un desafío a cada uno y creá los tuyos.</p>
+            <a class="go" data-go="ruleta" href="#">Abrir la ruleta</a>
+          </article>
+          <article class="card">
+            <span class="for">Para tus videos</span>
+            <h3>Kill feed</h3>
+            <p>Armá el feed con nombres, agentes, armas y headshots, y exportalo como video .mov, con fondo verde para tu editor.</p>
+            <a class="go" data-go="killfeed" href="#">Armar un kill feed</a>
+          </article>
+          <article class="card">
+            <span class="for">Para tu directo</span>
+            <h3>Adivina</h3>
+            <p>Adiviná el agente, la habilidad, el arma o la skin con pistas progresivas, puntaje y ranking.</p>
+            <a class="go" data-go="adivina" href="#">Jugar a adivinar</a>
+          </article>
+          <article class="card">
+            <span class="for">Para entrenar</span>
+            <h3>Aim trainer</h3>
+            <p>Treinta segundos de objetivos que aparecen y desaparecen. Medí tu puntería y competí en el ranking.</p>
+            <a class="go" data-go="aim" href="#">Entrenar el aim</a>
+          </article>
+          <article class="card">
+            <span class="for">Para jugar con amigos</span>
+            <h3>Adivina el agente rival</h3>
+            <p>Creá una sala, cada uno ve el agente del otro y, preguntando por chat, intenta adivinar el suyo.</p>
+            <a class="go" data-go="duelo" href="#">Crear una sala</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="como">
+      <div class="wrap">
+        <h2>Cómo funciona</h2>
+        <p class="sub">Sin cuentas ni instalaciones: entrás y empezás.</p>
+        <div class="steps">
+          <div class="step"><h3>Elegí una herramienta</h3><p>Desde esta página o desde el menú de la app.</p></div>
+          <div class="step"><h3>Configurala en segundos</h3><p>Tu nombre, tu rol y lo que quieras mostrar.</p></div>
+          <div class="step"><h3>Usala o exportala</h3><p>Jugá, grabá tu pantalla o descargá el kill feed en video.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="capturas" class="alt">
+      <div class="wrap">
+        <h2>Así se ve</h2>
+        <p class="sub">Capturas de la aplicación.</p>
+        <div class="shots" id="shots"></div>
+      </div>
+    </section>
+
+    <section id="video">
+      <div class="wrap">
+        <h2>Mirá el video</h2>
+        <p class="sub">Un recorrido de un minuto por el producto.</p>
+        <div class="video" id="videoBox"></div>
+      </div>
+    </section>
+
+    <section class="final alt">
+      <div class="wrap">
+        <h2>Empezá a crear</h2>
+        <p>Es gratis y se abre desde el navegador, también en el celular.</p>
+        <a class="btn" data-go="" href="#">Jugar ahora</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      ValoPlay es un proyecto educativo no oficial, desarrollado como trabajo final de la Tecnicatura en Programación.
+      Datos e imágenes de <a href="https://valorant-api.com" target="_blank" rel="noopener">valorant-api.com</a>.
+      VALORANT y sus personajes son propiedad de Riot Games, Inc.
+      <span id="repoBox"></span>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script>
+    const cfg = window.VALOPLAY || {};
+    const base = (cfg.APP_URL || "").replace(/\/+$/, "");
+
+    // Todos los botones llevan a la app (o a una pantalla puntual de la app)
+    document.querySelectorAll("[data-go]").forEach((a) => {
+      const route = a.dataset.go;
+      a.href = base + "/" + (route ? "#/" + route : "");
+    });
+
+    // Capturas: se muestran las que existan en capturas/ (si falta una, queda el marcador)
+    const shots = [
+      ["01_inicio.png", "Inicio"],
+      ["02_ruleta.png", "Ruleta de agentes"],
+      ["03_adivina.png", "Adivina"],
+      ["04_killfeed.png", "Kill feed"],
+      ["05_aim.png", "Aim trainer"],
+      ["06_agente_rival.png", "Adivina el agente rival"],
+    ];
+    const box = document.getElementById("shots");
+    shots.forEach(([file, title]) => {
+      const fig = document.createElement("figure");
+      fig.className = "shot"; fig.style.margin = 0;
+      const holder = document.createElement("div");
+      holder.className = "img"; holder.textContent = "Captura: " + title;
+      const img = new Image();
+      img.alt = "Captura de " + title; img.loading = "lazy";
+      img.onload = () => holder.replaceWith(img);
+      img.src = "capturas/" + file;
+      const cap = document.createElement("p"); cap.textContent = title;
+      fig.append(holder, cap); box.append(fig);
+    });
+
+    // Video
+    const vbox = document.getElementById("videoBox");
+    if (!cfg.VIDEO_URL) {
+      document.getElementById("video").style.display = "none";
+      document.getElementById("navVideo").style.display = "none";
+    } else if (/\.(mp4|webm|mov)$/i.test(cfg.VIDEO_URL)) {
+      const v = document.createElement("video"); v.src = cfg.VIDEO_URL; v.controls = true; vbox.append(v);
+    } else {
+      const f = document.createElement("iframe");
+      f.src = cfg.VIDEO_URL; f.title = "Video de ValoPlay"; f.allowFullscreen = true;
+      f.allow = "accelerometer; encrypted-media; picture-in-picture"; vbox.append(f);
+    }
+
+    // Repositorio
+    if (cfg.REPO_URL) {
+      const a = document.createElement("a"); a.href = cfg.REPO_URL; a.textContent = "Código en GitHub";
+      a.target = "_blank"; a.rel = "noopener";
+      document.getElementById("repoBox").append(" · ", a);
+    }
+  </script>
+</body>
+</html>

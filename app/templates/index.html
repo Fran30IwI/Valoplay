@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ValoPlay · Juegos para fans de Valorant</title>
+  <meta name="description" content="Ruleta de agentes con desafíos, kill feed, juegos de adivinar y adivina el agente rival.">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/"><span class="brand-mark">V</span>ALO<b>PLAY</b></a>
+    <nav id="nav">
+      <a href="#/ruleta" data-route="ruleta">Ruleta</a>
+      <a href="#/adivina" data-route="adivina">Adivina</a>
+      <a href="#/killfeed" data-route="killfeed">Kill feed</a>
+      <a href="#/aim" data-route="aim">Aim</a>
+      <a href="#/duelo" data-route="duelo">Agente rival</a>
+    </nav>
+  </header>
+
+  <main id="view" aria-live="polite"><p class="muted center">Cargando…</p></main>
+
+  <footer class="foot">
+    ValoPlay es un proyecto educativo no oficial. Datos e imágenes de
+    <a href="https://valorant-api.com" target="_blank" rel="noopener">valorant-api.com</a>.
+    VALORANT y sus personajes son propiedad de Riot Games, Inc.
+  </footer>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

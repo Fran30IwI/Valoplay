@@ -1,0 +1,92 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0 -- C:\Python315\python.exe
+rootdir: C:\Users\Administrator\Desktop\APP VALORANT\valoplay
+collecting ... collected 38 items
+
+tests/test_api.py::test_normalize_ignores_case_accents_symbols PASSED    [  2%]
+tests/test_api.py::test_score_decreases_with_failures PASSED             [  5%]
+tests/test_api.py::test_catalog_loaded_from_snapshot PASSED              [  7%]
+tests/test_api.py::test_agent_not_found PASSED                           [ 10%]
+tests/test_api.py::test_index_page PASSED                                [ 13%]
+tests/test_api.py::test_roulette_unique_agents_and_challenge PASSED      [ 15%]
+tests/test_api.py::test_roulette_respects_chosen_agent_and_name PASSED   [ 18%]
+tests/test_api.py::test_roulette_role_filter PASSED                      [ 21%]
+tests/test_api.py::test_roulette_validation PASSED                       [ 23%]
+tests/test_api.py::test_roulette_history_persisted PASSED                [ 26%]
+tests/test_api.py::test_custom_challenges_crud PASSED                    [ 28%]
+tests/test_api.py::test_game_win_first_try[agente] PASSED                [ 31%]
+tests/test_api.py::test_game_win_first_try[habilidad] PASSED             [ 34%]
+tests/test_api.py::test_game_win_first_try[arma] PASSED                  [ 36%]
+tests/test_api.py::test_game_win_first_try[skin] PASSED                  [ 39%]
+tests/test_api.py::test_game_lose_reveals_answer_and_hints[agente] PASSED [ 42%]
+tests/test_api.py::test_game_lose_reveals_answer_and_hints[habilidad] PASSED [ 44%]
+tests/test_api.py::test_game_lose_reveals_answer_and_hints[arma] PASSED  [ 47%]
+tests/test_api.py::test_game_lose_reveals_answer_and_hints[skin] PASSED  [ 50%]
+tests/test_api.py::test_game_answer_never_leaked_while_playing PASSED    [ 52%]
+tests/test_api.py::test_game_invalid_mode_and_missing_game PASSED        [ 55%]
+tests/test_api.py::test_giveup_and_ranking PASSED                        [ 57%]
+tests/test_api.py::test_options_list PASSED                              [ 60%]
+tests/test_api.py::test_killfeed_save_list_delete PASSED                 [ 63%]
+tests/test_api.py::test_killfeed_validation PASSED                       [ 65%]
+tests/test_api.py::test_room_full_flow PASSED                            [ 68%]
+tests/test_api.py::test_room_win_and_reveal PASSED                       [ 71%]
+tests/test_api.py::test_room_errors PASSED                               [ 73%]
+tests/test_api.py::test_aim_score_formula PASSED                         [ 76%]
+tests/test_api.py::test_aim_submit_computes_score_server_side PASSED     [ 78%]
+tests/test_api.py::test_aim_ranking_by_difficulty_and_position PASSED    [ 81%]
+tests/test_api.py::test_aim_rejects_impossible_or_bad_data PASSED        [ 84%]
+tests/test_api.py::test_aim_zero_hits_and_default_nick PASSED            [ 86%]
+tests/test_api.py::test_aim_config PASSED                                [ 89%]
+tests/test_api.py::test_export_mov_converts_webm PASSED                  [ 92%]
+tests/test_api.py::test_export_mov_rejects_empty_and_garbage PASSED      [ 94%]
+tests/test_api.py::test_image_proxy_rejects_foreign_hosts PASSED         [ 97%]
+tests/test_api.py::test_image_proxy_downloads_once_then_uses_cache PASSED [100%]
+
+============================== warnings summary ===============================
+..\..\..\..\..\Python315\Lib\site-packages\_pytest\pathlib.py:123
+  C:\Python315\Lib\site-packages\_pytest\pathlib.py:123: PytestWarning: (rm_rf) error removing \\?\C:\Users\Administrator\AppData\Local\Temp\pytest-of-Administrator\garbage-65f3499a-4af2-44a1-8d76-cb388092c930
+  <class 'OSError'>: [WinError 145] The directory is not empty: '\\\\?\\C:\\Users\\Administrator\\AppData\\Local\\Temp\\pytest-of-Administrator\\garbage-65f3499a-4af2-44a1-8d76-cb388092c930'
+    warnings.warn(
+
+..\..\..\..\..\Python315\Lib\site-packages\_pytest\pathlib.py:123
+  C:\Python315\Lib\site-packages\_pytest\pathlib.py:123: PytestWarning: (rm_rf) error removing \\?\C:\Users\Administrator\AppData\Local\Temp\pytest-of-Administrator\garbage-f0a14d8e-7748-438d-b916-924b04d50a4c
+  <class 'OSError'>: [WinError 145] The directory is not empty: '\\\\?\\C:\\Users\\Administrator\\AppData\\Local\\Temp\\pytest-of-Administrator\\garbage-f0a14d8e-7748-438d-b916-924b04d50a4c'
+    warnings.warn(
+
+..\..\..\..\..\Python315\Lib\site-packages\_pytest\pathlib.py:123
+  C:\Python315\Lib\site-packages\_pytest\pathlib.py:123: PytestWarning: (rm_rf) error removing \\?\C:\Users\Administrator\AppData\Local\Temp\pytest-of-Administrator\garbage-5dee3151-f015-49e9-a5a0-a142177bf2b4
+  <class 'OSError'>: [WinError 145] The directory is not empty: '\\\\?\\C:\\Users\\Administrator\\AppData\\Local\\Temp\\pytest-of-Administrator\\garbage-5dee3151-f015-49e9-a5a0-a142177bf2b4'
+    warnings.warn(
+
+..\..\..\..\..\Python315\Lib\site-packages\_pytest\pathlib.py:123
+  C:\Python315\Lib\site-packages\_pytest\pathlib.py:123: PytestWarning: (rm_rf) error removing \\?\C:\Users\Administrator\AppData\Local\Temp\pytest-of-Administrator\garbage-de35e7d3-0719-4039-9483-eb26f88a0adb
+  <class 'OSError'>: [WinError 145] The directory is not empty: '\\\\?\\C:\\Users\\Administrator\\AppData\\Local\\Temp\\pytest-of-Administrator\\garbage-de35e7d3-0719-4039-9483-eb26f88a0adb'
+    warnings.warn(
+
+..\..\..\..\..\Python315\Lib\site-packages\_pytest\pathlib.py:123
+  C:\Python315\Lib\site-packages\_pytest\pathlib.py:123: PytestWarning: (rm_rf) error removing \\?\C:\Users\Administrator\AppData\Local\Temp\pytest-of-Administrator\garbage-ede75b88-ae92-4e8c-8642-479aca4066af
+  <class 'OSError'>: [WinError 145] The directory is not empty: '\\\\?\\C:\\Users\\Administrator\\AppData\\Local\\Temp\\pytest-of-Administrator\\garbage-ede75b88-ae92-4e8c-8642-479aca4066af'
+    warnings.warn(
+
+..\..\..\..\..\Python315\Lib\site-packages\_pytest\pathlib.py:123
+  C:\Python315\Lib\site-packages\_pytest\pathlib.py:123: PytestWarning: (rm_rf) error removing \\?\C:\Users\Administrator\AppData\Local\Temp\pytest-of-Administrator\garbage-26f37801-a610-4d3a-876c-8a81fefb9393
+  <class 'OSError'>: [WinError 145] The directory is not empty: '\\\\?\\C:\\Users\\Administrator\\AppData\\Local\\Temp\\pytest-of-Administrator\\garbage-26f37801-a610-4d3a-876c-8a81fefb9393'
+    warnings.warn(
+
+..\..\..\..\..\Python315\Lib\site-packages\_pytest\pathlib.py:123
+  C:\Python315\Lib\site-packages\_pytest\pathlib.py:123: PytestWarning: (rm_rf) error removing \\?\C:\Users\Administrator\AppData\Local\Temp\pytest-of-Administrator\garbage-df087683-fbd9-4a35-992c-f3e8c34c6617
+  <class 'OSError'>: [WinError 145] The directory is not empty: '\\\\?\\C:\\Users\\Administrator\\AppData\\Local\\Temp\\pytest-of-Administrator\\garbage-df087683-fbd9-4a35-992c-f3e8c34c6617'
+    warnings.warn(
+
+..\..\..\..\..\Python315\Lib\site-packages\_pytest\pathlib.py:123
+  C:\Python315\Lib\site-packages\_pytest\pathlib.py:123: PytestWarning: (rm_rf) error removing \\?\C:\Users\Administrator\AppData\Local\Temp\pytest-of-Administrator\garbage-efe5c910-2e38-4422-abb2-680c4ea674f1
+  <class 'OSError'>: [WinError 145] The directory is not empty: '\\\\?\\C:\\Users\\Administrator\\AppData\\Local\\Temp\\pytest-of-Administrator\\garbage-efe5c910-2e38-4422-abb2-680c4ea674f1'
+    warnings.warn(
+
+..\..\..\..\..\Python315\Lib\site-packages\_pytest\pathlib.py:123
+  C:\Python315\Lib\site-packages\_pytest\pathlib.py:123: PytestWarning: (rm_rf) error removing \\?\C:\Users\Administrator\AppData\Local\Temp\pytest-of-Administrator\garbage-cc6cc864-665e-4604-9a5b-021bc7e4bc8d
+  <class 'OSError'>: [WinError 145] The directory is not empty: '\\\\?\\C:\\Users\\Administrator\\AppData\\Local\\Temp\\pytest-of-Administrator\\garbage-cc6cc864-665e-4604-9a5b-021bc7e4bc8d'
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 38 passed, 9 warnings in 3.02s ========================
